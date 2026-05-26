@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   TAURIELLE — global base styles & primitives
+   Anything that can't be expressed cleanly in Tailwind class names
+   (filter chains, multi-layer ::before/::after, vendor prefixes,
+   complex multi-layer backgrounds) lives here.
+   ========================================================= */
+
+@layer base {
+  html, body {
+    @apply bg-onyx text-ivory font-sans font-light antialiased;
+    font-size: 15px;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-serif font-normal;
+    letter-spacing: 0.005em;
+  }
+}
+
+/* ---------------------------------------------------------
+   Image primitive — every photo is automatically color-graded
+   into the Taurielle aesthetic: warm sepia push + lowered
+   brightness + a clay/onyx multiply tint. Use .raw to opt out
+   when the source image is already perfectly graded.
+   --------------------------------------------------------- */
+.img-frame {
+  position: relative;
+  background: linear-gradient(135deg, #2a1f15 0%, #110d0a 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+.img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.58) contrast(1.08) saturate(0.72) sepia(0.30)
+    hue-rotate(-6deg);
+}
+.img-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      120% 100% at 50% 0%,
+      rgba(95, 60, 30, 0.18) 0%,
+      rgba(0, 0, 0, 0) 60%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(40, 25, 15, 0.25) 0%,
+      rgba(15, 12, 10, 0.45) 100%
+    );
+  mix-blend-mode: multiply;
+  z-index: 1;
+  pointer-events: none;
+}
+.img-frame > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Opt-out for already-graded images (use for user-supplied art-directed shots) */
+.img-frame.raw img {
+  filter: brightness(0.96) contrast(1.02) saturate(0.98);
+}
+.img-frame.raw::before {
+  display: none;
+}
+
+/* Hover ken-burns */
+.img-frame.hover img {
+  transition: transform 1.4s cubic-bezier(0.2, 0.6, 0.2, 1), filter 0.6s ease;
+}
+.img-frame.hover:hover img {
+  transform: scale(1.05);
+}
+
+/* Scrims (sit on top of images) */
+.img-frame .scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 10, 8, 0.25) 0%,
+    rgba(10, 8, 6, 0.78) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ---------------------------------------------------------
+   Animated arrow link ("Discover Our World", "Read the Story")
+   --------------------------------------------------------- */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: inherit;
+  cursor: pointer;
+}
+.link-arrow .arrow {
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+  position: relative;
+  transition: width 0.3s;
+}
+.link-arrow .arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.link-arrow:hover .arrow {
+  width: 54px;
+}
+
+/* Vertical "scroll to explore" label */
+.scroll-tag {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left center;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: theme(colors.ivory.dim);
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.scroll-tag::after {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Thin gold divider */
+.divider-gold {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: theme(colors.gold.DEFAULT);
+  margin: 18px auto;
+  opacity: 0.7;
+}
+
+/* ---------------------------------------------------------
+   Hero background — image-specific filter + layered vignette.
+   Kept here because the multi-stop gradient is hard to read
+   as utility classes.
+   --------------------------------------------------------- */
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  filter: brightness(0.95) contrast(1.02) saturate(0.95);
+}
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      120% 80% at 50% 50%,
+      rgba(0, 0, 0, 0) 35%,
+      rgba(0, 0, 0, 0.35) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 6, 5, 0.55) 0%,
+      rgba(0, 0, 0, 0) 24%,
+      rgba(0, 0, 0, 0) 75%,
+      rgba(8, 6, 5, 0.55) 100%
+    );
+  pointer-events: none;
+}

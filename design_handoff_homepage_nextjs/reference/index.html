@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Taurielle — Beauty You Live In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+/* ============== HOMEPAGE-SPECIFIC ============== */
+
+/* ---- HERO ---- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: var(--onyx-deep);
+  overflow: hidden;
+}
+.hero .hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #2a221b 0%, #14110f 50%, #0c0a09 100%);
+}
+.hero .hero-bg img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 1;
+  /* Image is already perfectly graded — only a gentle warm push, no brightness crush */
+  filter: brightness(0.95) contrast(1.02) saturate(0.95);
+}
+.hero .hero-bg::after {
+  /* Soft vignette + edge darkening for nav legibility — image is dark enough already */
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 50%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.35) 100%),
+    linear-gradient(180deg, rgba(8,6,5,0.55) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 75%, rgba(8,6,5,0.55) 100%);
+}
+.hero-inner {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--pad-x);
+  padding-top: 120px;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  margin-bottom: 28px;
+  opacity: 0.95;
+}
+.hero h1 {
+  font-size: clamp(56px, 7vw, 104px);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  max-width: 14ch;
+  margin: 0 auto;
+  text-shadow: 0 2px 30px rgba(0,0,0,0.4);
+}
+.hero h1 .light { font-weight: 300; }
+.hero-sub {
+  margin: 36px auto 44px;
+  max-width: 460px;
+  font-style: italic;
+  font-family: var(--ff-serif);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ivory-dim);
+  font-weight: 300;
+}
+
+/* ---- PHILOSOPHY SPLIT ---- */
+.philosophy {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  background: var(--ivory);
+  color: var(--onyx);
+  min-height: 540px;
+}
+.philosophy .text {
+  padding: 96px clamp(40px, 6vw, 96px);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.philosophy .eyebrow { color: var(--onyx); opacity: 0.6; margin-bottom: 36px; }
+.philosophy h2 {
+  font-size: clamp(48px, 5vw, 76px);
+  line-height: 1.0;
+  font-weight: 300;
+  margin-bottom: 36px;
+  letter-spacing: -0.005em;
+}
+.philosophy h2 .italic { font-style: italic; }
+.philosophy p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #3a342d;
+  max-width: 360px;
+  margin-bottom: 44px;
+}
+.philosophy .link-arrow { color: var(--onyx); }
+.philosophy .img-frame { background: linear-gradient(135deg, #3a2f25, #14110f); }
+
+/* ---- OUR WORLD GRID ---- */
+.our-world {
+  background: var(--onyx);
+  padding: 120px var(--pad-x);
+}
+.our-world .section-head h2 {
+  font-size: clamp(28px, 2.5vw, 36px);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-family: var(--ff-serif);
+  font-weight: 400;
+}
+.our-world .grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+}
+.cat-card {
+  position: relative;
+  aspect-ratio: 0.78 / 1;
+  cursor: pointer;
+}
+.cat-card .img-frame { width: 100%; height: 100%; }
+.cat-card .overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 22px 20px;
+  z-index: 2;
+}
+.cat-card .overlay .name {
+  font-family: var(--ff-sans);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.cat-card .overlay .tag {
+  font-family: var(--ff-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ivory-dim);
+  margin-bottom: 14px;
+  opacity: 0.85;
+}
+.cat-card .overlay .arr {
+  font-size: 18px;
+  color: var(--gold);
+  letter-spacing: 0;
+  line-height: 1;
+  transition: transform .35s ease;
+}
+.cat-card:hover .overlay .arr { transform: translateX(8px); }
+
+/* ---- FEATURED + NEWSLETTER ROW ---- */
+.feature-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  background: var(--onyx);
+  border-top: 1px solid var(--line-soft);
+}
+.feature-card {
+  padding: 64px clamp(28px, 3vw, 56px);
+  background: var(--onyx-soft);
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-right: 1px solid var(--line-soft);
+}
+.feature-card .eyebrow { color: var(--ivory-dim); }
+.feature-card h3 {
+  font-family: var(--ff-serif);
+  font-size: clamp(32px, 3.2vw, 44px);
+  font-weight: 400;
+  line-height: 1;
+  margin-top: 18px;
+  letter-spacing: 0.01em;
+}
+.feature-card p {
+  font-size: 14px; color: var(--ivory-dim);
+  max-width: 280px; margin-top: 22px; line-height: 1.7;
+}
+.feature-card .link-arrow { margin-top: 32px; }
+
+.feature-image { position: relative; min-height: 340px; }
+.feature-image .img-frame { width: 100%; height: 100%; }
+
+.newsletter {
+  padding: 64px clamp(28px, 3vw, 56px);
+  background: var(--ivory);
+  color: var(--onyx);
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-left: 1px solid var(--line-soft);
+}
+.newsletter .eyebrow { color: var(--onyx); opacity: 0.55; }
+.newsletter h3 {
+  font-family: var(--ff-serif);
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-top: 16px;
+  letter-spacing: 0.005em;
+}
+.newsletter p {
+  font-size: 14px; color: #4a4239;
+  margin-top: 18px; line-height: 1.7; max-width: 280px;
+}
+.newsletter form {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border: 1px solid rgba(26,26,26,0.18);
+  background: #fff;
+}
+.newsletter input {
+  border: 0; outline: 0; background: transparent;
+  padding: 14px 16px;
+  font-family: var(--ff-sans);
+  font-size: 13px;
+  color: var(--onyx);
+  font-weight: 300;
+}
+.newsletter input::placeholder { color: #8a7e70; opacity: 0.7; }
+.newsletter button {
+  background: var(--onyx);
+  color: var(--ivory);
+  border: 0;
+  padding: 0 26px;
+  font-family: var(--ff-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .3s;
+}
+.newsletter button:hover { background: var(--gold); color: var(--onyx); }
+
+/* ---- responsive minor ---- */
+@media (max-width: 1100px) {
+  .our-world .grid { grid-template-columns: repeat(3, 1fr); }
+  .feature-row { grid-template-columns: 1fr; }
+  .feature-card, .newsletter { border: 0; border-bottom: 1px solid var(--line-soft); }
+  .philosophy { grid-template-columns: 1fr; }
+  .philosophy .img-frame { min-height: 360px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-image { display: none; }
+}
+@media (max-width: 640px) {
+  .our-world .grid { grid-template-columns: repeat(2, 1fr); }
+  .nav .nav-left, .nav .nav-right { gap: 18px; }
+  .nav .nav-link { font-size: 10px; }
+}
+</style>
+</head>
+<body data-screen-label="Homepage">
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce">
+  <span>BEAUTY. POWER. HERITAGE.</span>
+  <span class="sep"></span>
+  <span>COMPLIMENTARY SHIPPING ON ORDERS $150+</span>
+</div>
+
+<!-- HERO -->
+<section class="hero" data-screen-label="Hero">
+  <div class="hero-bg">
+    <img src="images/hero.png" alt="" />
+  </div>
+
+  <!-- Transparent nav, sits on top of hero -->
+  <nav class="nav" style="position:relative; z-index:5;">
+    <div class="nav-left">
+      <a class="nav-link" href="services.html">Design Services
+        <svg viewBox="0 0 10 10"><path d="M1 3 L5 7 L9 3" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </a>
+      <a class="nav-link" href="shop.html">Shop
+        <svg viewBox="0 0 10 10"><path d="M1 3 L5 7 L9 3" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </a>
+      <a class="nav-link" href="#our-world">Our World
+        <svg viewBox="0 0 10 10"><path d="M1 3 L5 7 L9 3" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </a>
+    </div>
+
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="17" r="9" stroke="#C9A96E" stroke-width="0.9"/>
+        <line x1="16" y1="3" x2="16" y2="8" stroke="#C9A96E" stroke-width="0.9"/>
+        <line x1="13" y1="5.5" x2="19" y2="5.5" stroke="#C9A96E" stroke-width="0.9"/>
+        <line x1="6" y1="17" x2="26" y2="17" stroke="#C9A96E" stroke-width="0.6" opacity="0.9"/>
+        <circle cx="16" cy="17" r="1.1" fill="#C9A96E"/>
+      </svg>
+      <span class="wordmark">TAURIELLE</span>
+    </a>
+
+    <div class="nav-right">
+      <a class="nav-link" href="journal.html">Journal</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <button class="icon-btn" aria-label="Search">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.1">
+          <circle cx="6" cy="6" r="4.5"/><line x1="9.5" y1="9.5" x2="13" y2="13"/>
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.1">
+          <circle cx="7" cy="5" r="2.5"/><path d="M2 13 Q2 9 7 9 Q12 9 12 13"/>
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Cart">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M2.5 4 H11.5 L10.5 12 H3.5 Z"/>
+          <path d="M5 4 Q5 1.5 7 1.5 Q9 1.5 9 4"/>
+        </svg>
+        <span class="count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Welcome to Taurielle</div>
+    <h1 class="serif">BEAUTY YOU<br/>LIVE IN.</h1>
+    <p class="hero-sub">A luxury design house where interiors,<br/>rituals, and heritage become a way of living.</p>
+    <a class="btn" href="#our-world">Discover Our World</a>
+  </div>
+
+  <div class="scroll-tag">Scroll to Explore</div>
+</section>
+
+
+<!-- PHILOSOPHY SPLIT -->
+<section class="philosophy" data-screen-label="Philosophy">
+  <div class="text">
+    <div class="eyebrow">Our Philosophy</div>
+    <h2 class="serif">Design is<br/><span class="italic">emotional.</span></h2>
+    <p>At Taurielle, we create intentional spaces, objects, and rituals that connect you to your identity and elevate the way you live, feel, and exist.</p>
+    <a class="link-arrow" href="about.html">Learn Our Story <span class="arrow"></span></a>
+  </div>
+  <div class="img-frame raw">
+    <img src="images/philosophy.png" alt="Warm interior with arched alcove and vase" />
+  </div>
+</section>
+
+
+<!-- OUR WORLD -->
+<section class="our-world" id="our-world" data-screen-label="Our World">
+  <div class="section-head">
+    <h2 class="serif">Our World</h2>
+    <span class="divider-gold"></span>
+  </div>
+
+  <div class="grid">
+    <a class="cat-card" href="shop.html?cat=interior">
+      <div class="img-frame raw hover">
+        <img src="images/interior-design.png" alt=""/>
+        <div class="scrim"></div>
+      </div>
+      <div class="overlay">
+        <div class="name">Interior Design</div>
+        <div class="tag">Curated Spaces</div>
+        <div class="arr">→</div>
+      </div>
+    </a>
+    <a class="cat-card" href="shop.html?cat=decor">
+      <div class="img-frame raw hover">
+        <img src="images/home-decor.png" alt=""/>
+        <div class="scrim"></div>
+      </div>
+      <div class="overlay">
+        <div class="name">Home Decor</div>
+        <div class="tag">Timeless Objects</div>
+        <div class="arr">→</div>
+      </div>
+    </a>
+    <a class="cat-card" href="shop.html?cat=beauty">
+      <div class="img-frame raw hover">
+        <img src="images/beauty.png" alt=""/>
+        <div class="scrim"></div>
+      </div>
+      <div class="overlay">
+        <div class="name">Beauty &amp; Ritual</div>
+        <div class="tag">Sensory Luxury</div>
+        <div class="arr">→</div>
+      </div>
+    </a>
+    <a class="cat-card" href="shop.html?cat=adornment">
+      <div class="img-frame raw hover">
+        <img src="images/adornment.png" alt=""/>
+        <div class="scrim"></div>
+      </div>
+      <div class="overlay">
+        <div class="name">Adornment</div>
+        <div class="tag">Wear Your Heritage</div>
+        <div class="arr">→</div>
+      </div>
+    </a>
+    <a class="cat-card" href="shop.html?cat=cultural">
+      <div class="img-frame raw hover">
+        <img src="images/cultural.png" alt=""/>
+        <div class="scrim"></div>
+      </div>
+      <div class="overlay">
+        <div class="name">Cultural Living</div>
+        <div class="tag">Heritage in Every Detail</div>
+        <div class="arr">→</div>
+      </div>
+    </a>
+    <a class="cat-card" href="shop.html?cat=atmosphere">
+      <div class="img-frame raw hover">
+        <img src="images/atmosphere.png" alt=""/>
+        <div class="scrim"></div>
+      </div>
+      <div class="overlay">
+        <div class="name">Atmosphere</div>
+        <div class="tag">Scent. Energy. Presence.</div>
+        <div class="arr">→</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+
+<!-- FEATURED + NEWSLETTER -->
+<section class="feature-row" data-screen-label="Featured & Newsletter">
+  <div class="feature-card">
+    <div>
+      <div class="eyebrow">Featured Project</div>
+      <h3 class="serif">THE<br/>SANCTUARY</h3>
+      <p>A residence that embodies calm, warmth, and intentional living — a study in heritage materials and quiet luxury.</p>
+    </div>
+    <a class="link-arrow" href="services.html#sanctuary">View Project <span class="arrow"></span></a>
+  </div>
+
+  <div class="feature-image">
+    <div class="img-frame raw">
+      <img src="images/sanctuary.png" alt="The Sanctuary residence at twilight" />
+    </div>
+  </div>
+
+  <div class="newsletter">
+    <div>
+      <div class="eyebrow">Join Our World</div>
+      <h3 class="serif">Be the first to receive exclusives, design inspiration, and rituals.</h3>
+    </div>
+    <form onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').textContent='Thank you';">
+      <input type="email" placeholder="Enter your email" required />
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer" data-screen-label="Footer">
+  <div class="footer-grid">
+    <div class="col footer-brand">
+      <a class="brand" href="index.html" style="align-items:flex-start;">
+        <svg class="mark" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="17" r="9" stroke="#C9A96E" stroke-width="0.9"/>
+          <line x1="16" y1="3" x2="16" y2="8" stroke="#C9A96E" stroke-width="0.9"/>
+          <line x1="13" y1="5.5" x2="19" y2="5.5" stroke="#C9A96E" stroke-width="0.9"/>
+          <line x1="6" y1="17" x2="26" y2="17" stroke="#C9A96E" stroke-width="0.6" opacity="0.9"/>
+          <circle cx="16" cy="17" r="1.1" fill="#C9A96E"/>
+        </svg>
+        <span class="wordmark" style="font-size:18px;">TAURIELLE</span>
+      </a>
+      <p>A luxury design house of beauty, heritage, and intentional living.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="2" width="12" height="12" rx="3"/><circle cx="8" cy="8" r="3"/><circle cx="11.5" cy="4.5" r="0.7" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Pinterest">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><circle cx="8" cy="8" r="6.5"/><path d="M7 5 Q11 5 11 8 Q11 10.5 9 10.5 Q7.5 10.5 7.5 9 L6.5 13.5"/></svg>
+        </a>
+        <a href="#" aria-label="TikTok">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M9 2 V10 Q9 12 7 12 Q5 12 5 10 Q5 8 7 8"/><path d="M9 2 Q9 4 11 5"/></svg>
+        </a>
+        <a href="#" aria-label="Email">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="3.5" width="12" height="9" rx="0.5"/><path d="M2.5 4 L8 9 L13.5 4"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="services.html">Design Services</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="shop.html">Collections</a></li>
+        <li><a href="journal.html">Journal</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <h5>Customer Care</h5>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Shipping &amp; Returns</a></li>
+        <li><a href="#">Care Guide</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:hello@taurielle.com">hello@taurielle.com</a></li>
+        <li><a href="#">United States ▾</a></li>
+        <li><a href="tel:+10000000000">+1 (000) 000-0000</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-image">
+      <div class="img-frame raw" style="height:100%;">
+        <img src="images/footer.png" alt="" />
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© Taurielle 2026 · All rights reserved.</div>
+</footer>
+
+<script>
+// Image error fallback: keep the gradient placeholder visible if image fails
+document.querySelectorAll('.img-frame img').forEach(img => {
+  img.addEventListener('error', () => { img.style.display = 'none'; });
+});
+</script>
+
+</body>
+</html>
